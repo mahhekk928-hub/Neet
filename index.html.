@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NEET 720 — Study OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { 
+    --bg: #080808; --card: #141414; --accent: #c8b8ff; --text: #f0f0f0; --dim: rgba(240,240,240,.38);
+    --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; height: 100dvh; overflow: hidden; }
+  
+  #app { height: 100%; display: flex; flex-direction: column; padding-top: var(--st); }
+  .hdr { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center; }
+  .brand { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; }
+  .brand em { font-family: 'Instrument Serif', serif; color: var(--accent); }
+
+  .scr { flex: 1; overflow-y: auto; padding: 20px; }
+  .sec { display: none; }
+  .sec.on { display: block; }
+
+  /* Navigation Bar */
+  .bnav { display: grid; grid-template-columns: 1fr 1fr; background: #000; border-top: 1px solid rgba(255,255,255,0.1); padding-bottom: var(--sb); }
+  .nb { padding: 15px; border: none; background: transparent; color: var(--dim); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; }
+  .nb.on { color: var(--accent); }
+
+  /* Dashboard Cards */
+  .card { background: var(--card); border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.03); }
+  .progress-ring { width: 100px; height: 100px; border: 5px solid #222; border-radius: 50%; margin: 10px auto; display: flex; align-items: center; justify-content: center; font-family: 'Syne'; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="hdr">
+    <div class="brand">STUDY <em>720</em> OS</div>
+  </div>
+
+  <div class="scr">
+    <div id="sec-dash" class="sec on">
+      <div class="card">
+        <div class="progress-ring" id="main-pct">0%</div>
+        <p style="text-align:center; font-size: 0.6rem; color: var(--dim); margin-top: 10px;">SYLLABUS MASTERY</p>
+      </div>
+      <div class="card">
+        <h3 style="font-family: 'Syne'; font-size: 0.9rem; margin-bottom: 10px;">DAILY TARGET</h3>
+        <p style="font-size: 0.8rem; opacity: 0.6;">9 Hours focused sessions remaining.</p>
+      </div>
+    </div>
+
+    <div id="sec-rev" class="sec">
+      <div class="card" style="border-left: 3px solid var(--accent);">
+        <h3 style="font-family: 'Syne'; font-size: 0.9rem;">DUE TODAY</h3>
+        <div id="rev-list" style="margin-top: 15px; font-size: 0.8rem; color: var(--dim);">
+          No chapters due for revision yet.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <button class="nb on" onclick="showSec('dash', this)">DASHBOARD</button>
+    <button class="nb" onclick="showSec('rev', this)">REVISION</button>
+  </div>
+</div>
+
+<script>
+  function showSec(id, btn) {
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+    document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+    document.getElementById('sec-' + id).classList.add('on');
+    btn.classList.add('on');
+  }
+
+  // Load Progress from your existing storage
+  const completed = JSON.parse(localStorage.getItem('neet_completed_chapters')) || [];
+  document.getElementById('main-pct').textContent = Math.round((completed.length / 97) * 100) + "%";
+</script>
+</body>
+</html>
+
